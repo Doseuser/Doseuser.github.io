@@ -171,13 +171,9 @@
     .hero-card .bar i:nth-child(1) { background: #ff5f57; }
     .hero-card .bar i:nth-child(2) { background: #febc2e; }
     .hero-card .bar i:nth-child(3) { background: #28c840; }
-    .hero-card .line { white-space: nowrap; overflow: hidden; border-right: 2px solid var(--accent); width: 0; animation: type 3.4s steps(40, end) forwards; }
-    .hero-card .line:nth-of-type(2) { animation-delay: 1.6s; }
-    .hero-card .line:nth-of-type(3) { animation-delay: 3.2s; }
-    .hero-card .line:nth-of-type(3) { border: none; width: auto; animation: none; opacity: 0; animation: fadeIn .6s 4s forwards; }
+    .hero-card .term-line { min-height: 1.7em; white-space: pre-wrap; color: var(--text); }
+    .hero-card .term-line.caret::after { content: "▍"; color: var(--accent); margin-left: 2px; animation: blink 1s steps(2, start) infinite; }
     .hero-card .ok { color: var(--accent); }
-    @keyframes type { to { width: 100%; } }
-    @keyframes fadeIn { to { opacity: 1; } }
 
     /* ---------- STATS ---------- */
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: -40px; position: relative; z-index: 2; }
@@ -456,6 +452,12 @@
     const CONFIG = {
       name: "Samuel",
       roles: ["Penetration Tester", "CTF Player", "Red Team Enthusiast"],
+      // Lines in the terminal box at the top. type: "cmd" (typed after $), "out" (plain), "ok" (green)
+      terminal: [
+        { text: "nmap -sC -sV target.htb", type: "cmd" },
+        { text: "[+] 3 open ports found", type: "out" },
+        { text: "[+] Foothold obtained", type: "ok" }
+      ],
       tagline: "I break systems so they can be fixed. Certifications, CTF writeups, notes and lab work, all in one place.",
       about: [
         "I am an offensive security professional, currently a cybersecurity engineer, having graduated from the International University of Valencia, and I am truly obsessed with hacking; it is my everyday life.",
@@ -614,9 +616,7 @@
       </div>
       <div class="hero-card" aria-hidden="true">
         <div class="bar"><i></i><i></i><i></i></div>
-        <div class="line">$ nmap -sC -sV target.htb</div>
-        <div class="line">[+] 3 open ports found</div>
-        <div class="line"><span class="ok">[+] Foothold obtained</span></div>
+        <div id="term"></div>
       </div>
     </div>
   </header>
@@ -731,6 +731,37 @@
     $("footer-name").textContent = `© ${new Date().getFullYear()} ${CONFIG.name}`;
     $("about-text").innerHTML = CONFIG.about.map(p => `<p style="color:var(--muted);font-size:1.05rem;margin-bottom:18px">${esc(p)}</p>`).join("");
     $("skills").innerHTML = CONFIG.skills.map(s => `<span class="skill reveal">${esc(s)}</span>`).join("");
+
+    // Terminal lines in the hero card (edit CONFIG.terminal)
+    (function terminal() {
+      const box = $("term");
+      const lines = CONFIG.terminal || [];
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const prefix = { cmd: "$ ", out: "", ok: "" };
+      const cls = { cmd: "", out: "", ok: "ok" };
+      lines.forEach(l => {
+        const d = document.createElement("div");
+        d.className = "term-line " + cls[l.type];
+        box.appendChild(d);
+      });
+      if (reduce) {
+        lines.forEach((l, i) => box.children[i].textContent = prefix[l.type] + l.text);
+        return;
+      }
+      let li = 0, ci = 0;
+      function step() {
+        if (li >= lines.length) return;
+        const full = prefix[lines[li].type] + lines[li].text;
+        const el = box.children[li];
+        el.classList.add("caret");
+        el.textContent = full.slice(0, ++ci);
+        if (ci < full.length) return setTimeout(step, 35);
+        el.classList.remove("caret");
+        li++; ci = 0;
+        setTimeout(step, 450);
+      }
+      setTimeout(step, 600);
+    })();
 
     // Typewriter for roles
     (function typewriter() {
