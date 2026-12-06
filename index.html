@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio · Ciberseguridad</title>
+  <meta name="description" content="Portfolio de ciberseguridad: proyectos, laboratorios, certificaciones y habilidades.">
+  <style>
+    :root {
+      --bg: #0a0e14;
+      --bg-2: #0f141c;
+      --card: #131a24;
+      --border: #1f2a38;
+      --text: #e6edf3;
+      --muted: #8b98a8;
+      --accent: #00ff9c;
+      --accent-2: #00b3ff;
+      --danger: #ff4d6d;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- NAV ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(10, 14, 20, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 64px;
+    }
+    .logo { font-family: ui-monospace, Consolas, monospace; color: var(--accent); font-weight: 700; }
+    nav ul { display: flex; gap: 22px; list-style: none; }
+    nav ul a { color: var(--muted); font-size: 0.95rem; }
+    nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      min-height: calc(100vh - 64px);
+      display: flex; align-items: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0,255,156,0.08), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(0,179,255,0.08), transparent 40%);
+    }
+    .hero .tag {
+      font-family: ui-monospace, Consolas, monospace;
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+    .hero h2 {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+    .hero p.lead { max-width: 640px; color: var(--muted); margin-bottom: 32px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      margin-right: 12px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      transition: all .2s;
+    }
+    .btn:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
+    .btn.solid { background: var(--accent); color: var(--bg); }
+    .btn.solid:hover { background: transparent; color: var(--accent); }
+
+    /* ---------- SECTIONS ---------- */
+    section { padding: 90px 0; border-top: 1px solid var(--border); }
+    section.alt { background: var(--bg-2); }
+    h2.title {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+    h2.title span { color: var(--accent); font-family: ui-monospace, Consolas, monospace; }
+    .subtitle { color: var(--muted); margin-bottom: 40px; }
+
+    /* ---------- ABOUT ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 16px; }
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 340px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--card) url("img/foto.jpg") center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.85rem;
+      margin: 0 auto;
+    }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .skill {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--accent-2);
+      background: var(--card);
+    }
+
+    /* ---------- CERTS ---------- */
+    .certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .cert {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .cert strong { display: block; margin-bottom: 4px; }
+    .cert small { color: var(--muted); }
+
+    /* ---------- PROJECTS ---------- */
+    .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+    .project {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform .2s, border-color .2s;
+    }
+    .project:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .project .thumb {
+      height: 180px;
+      background: linear-gradient(135deg, #0d2a1f, #0d1b2a);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent);
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 2rem;
+      overflow: hidden;
+    }
+    .project .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .project .body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .project h3 { margin-bottom: 8px; font-size: 1.15rem; }
+    .project p { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; flex: 1; }
+    .project .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .project .tags span {
+      font-size: 0.75rem;
+      font-family: ui-monospace, Consolas, monospace;
+      color: var(--accent-2);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .project .links a { margin-right: 14px; font-size: 0.95rem; }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 40px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* ---------- CONTACT ---------- */
+    .contact-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .contact-links a {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      color: var(--text);
+    }
+    .contact-links a:hover { border-color: var(--accent); text-decoration: none; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-family: ui-monospace, Consolas, monospace;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 800px) {
+      .about-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+      section { padding: 64px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================================================================
+       CONFIGURACIÓN: edita solo estos datos para personalizar todo
+       ================================================================== -->
+  <script>
+    const CONFIG = {
+      nombre: "Tu Nombre",
+      titulo: "Analista de Ciberseguridad",
+      frase: "Protejo sistemas, encuentro vulnerabilidades y las convierto en aprendizaje.",
+      sobreMi: [
+        "Escribe aquí una presentación breve sobre ti: quién eres, cómo empezaste en ciberseguridad y qué te apasiona.",
+        "Puedes describir tu experiencia, tus áreas de interés (pentesting, análisis forense, SOC, hardening, etc.) y tus objetivos."
+      ],
+      habilidades: ["Pentesting", "Linux", "Redes", "Python", "Bash", "Wireshark", "Nmap", "Burp Suite", "OWASP Top 10", "Análisis de logs"],
+      certificaciones: [
+        { nombre: "Nombre de la certificación", emisor: "Emisor (ej. CompTIA, Cisco, Offensive Security)", fecha: "2026" },
+        { nombre: "Otra certificación", emisor: "Emisor", fecha: "2025" }
+      ],
+      contacto: {
+        email: "tu@email.com",
+        github: "https://github.com/tu-usuario",
+        linkedin: "https://linkedin.com/in/tu-usuario",
+        cv: "cv.pdf"   // pon tu CV en la carpeta del proyecto con este nombre
+      }
+    };
+
+    /* ==================================================================
+       PROYECTOS: añade uno nuevo copiando un bloque { ... }
+       - imagen: ruta dentro del repo, ej. "img/proyecto1.png" (o "" si no tienes)
+       - enlace: repo de GitHub, writeup, demo, etc. (o "")
+       ================================================================== */
+    const PROYECTOS = [
+      {
+        titulo: "Nombre del proyecto",
+        descripcion: "Descripción breve: qué hiciste, qué herramientas usaste y qué aprendiste.",
+        tags: ["Pentesting", "Python", "Nmap"],
+        imagen: "img/proyecto1.png",
+        enlace: "https://github.com/tu-usuario/tu-repo",
+        writeup: ""
+      },
+      {
+        titulo: "Laboratorio de análisis forense",
+        descripcion: "Análisis de una captura de tráfico y de artefactos de un equipo comprometido en un entorno de laboratorio.",
+        tags: ["Forense", "Wireshark", "Volatility"],
+        imagen: "",
+        enlace: "",
+        writeup: ""
+      }
+    ];
+  </script>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <div class="logo">&gt; whoami</div>
+      <ul>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#certificaciones">Certificaciones</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <p class="tag">// hola, soy</p>
+      <h1 id="hero-nombre"></h1>
+      <h2 id="hero-titulo"></h2>
+      <p class="lead" id="hero-frase"></p>
+      <a class="btn solid" href="#proyectos">Ver proyectos</a>
+      <a class="btn" href="#contacto">Contactarme</a>
+    </div>
+  </header>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre-mi" class="alt">
+    <div class="container">
+      <h2 class="title"><span>01.</span> Sobre mí</h2>
+      <p class="subtitle">Quién soy y en qué trabajo</p>
+      <div class="about-grid">
+        <div class="about-text" id="sobre-texto"></div>
+        <div>
+          <div class="about-photo">foto.jpg</div>
+        </div>
+      </div>
+      <h3 style="margin-top:40px;">Habilidades</h3>
+      <div class="skills" id="habilidades"></div>
+    </div>
+  </section>
+
+  <!-- CERTIFICACIONES -->
+  <section id="certificaciones">
+    <div class="container">
+      <h2 class="title"><span>02.</span> Certificaciones</h2>
+      <p class="subtitle">Formación y credenciales</p>
+      <div class="certs" id="certs"></div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos" class="alt">
+    <div class="container">
+      <h2 class="title"><span>03.</span> Proyectos</h2>
+      <p class="subtitle">Laboratorios, herramientas, writeups y trabajos</p>
+      <div class="projects" id="proyectos-grid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <h2 class="title"><span>04.</span> Contacto</h2>
+      <p class="subtitle">¿Hablamos? Escríbeme o revisa mis redes.</p>
+      <div class="contact-links" id="contact-links"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" id="footer-text"></div>
+  </footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const year = new Date().getFullYear();
+
+    // Hero y textos
+    $("hero-nombre").textContent = CONFIG.nombre;
+    $("hero-titulo").textContent = CONFIG.titulo;
+    $("hero-frase").textContent = CONFIG.frase;
+    $("sobre-texto").innerHTML = CONFIG.sobreMi.map(p => `<p>${p}</p>`).join("");
+
+    // Habilidades
+    $("habilidades").innerHTML = CONFIG.habilidades
+      .map(h => `<span class="skill">${h}</span>`).join("");
+
+    // Certificaciones
+    $("certs").innerHTML = CONFIG.certificaciones.map(c => `
+      <div class="cert">
+        <strong>${c.nombre}</strong>
+        <small>${c.emisor} · ${c.fecha}</small>
+      </div>`).join("");
+
+    // Proyectos
+    const grid = $("proyectos-grid");
+    if (PROYECTOS.length === 0) {
+      grid.innerHTML = `<div class="empty">Próximamente: aquí aparecerán mis proyectos.</div>`;
+    } else {
+      grid.innerHTML = PROYECTOS.map(p => {
+        const thumb = p.imagen
+          ? `<img src="${p.imagen}" alt="${p.titulo}" onerror="this.remove(); this.parentNode.textContent='</>';">`
+          : `&lt;/&gt;`;
+        const links = [
+          p.enlace ? `<a href="${p.enlace}" target="_blank" rel="noopener">Código →</a>` : "",
+          p.writeup ? `<a href="${p.writeup}" target="_blank" rel="noopener">Writeup →</a>` : ""
+        ].join("");
+        return `
+          <article class="project">
+            <div class="thumb">${thumb}</div>
+            <div class="body">
+              <h3>${p.titulo}</h3>
+              <p>${p.descripcion}</p>
+              <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>
+              <div class="links">${links}</div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    // Contacto
+    const c = CONFIG.contacto;
+    $("contact-links").innerHTML = `
+      <a href="mailto:${c.email}">✉ ${c.email}</a>
+      <a href="${c.github}" target="_blank" rel="noopener">GitHub</a>
+      <a href="${c.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="${c.cv}" target="_blank" rel="noopener">Descargar CV</a>`;
+
+    // Footer
+    $("footer-text").textContent = `© ${year} ${CONFIG.nombre} · Hecho con curiosidad y café`;
+  </script>
+
+</body>
+</html>
