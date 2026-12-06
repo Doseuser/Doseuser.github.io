@@ -467,7 +467,7 @@
           code: "eJPT",
           name: "eLearnSecurity Junior Penetration Tester",
           issuer: "INE Security",
-          date: "2026",
+          date: "2022",
           badge: "ejpt.png",          // e.g. "img/ejpt.png"
           link: ""            // verification link
         },
@@ -475,7 +475,7 @@
           code: "CPTS",
           name: "Certified Penetration Testing Specialist",
           issuer: "Hack The Box",
-          date: "2026",
+          date: "2023",
           badge: "cpts.png",
           link: ""
         },
@@ -483,7 +483,7 @@
           code: "OSEP",
           name: "OffSec Experienced Penetration Tester",
           issuer: "OffSec",
-          date: "2026",
+          date: "2025",
           badge: "osep.jpg",
           link: ""
         }
@@ -501,12 +501,12 @@
     /* CTF writeups: how you solved each machine or challenge */
     const CTFS = [
       {
-        title: "Sample Machine: Writeup Title",
+        title: "Vaccine",
         platform: "Hack The Box",
         date: "2026-01-15",
-        difficulty: "Medium",
+        difficulty: "Easy",
         tags: ["Web", "SQLi", "PrivEsc"],
-        summary: "Short description of the machine and the main path to root.",
+        summary: "Vaccine is a very easy Linux machine that emphasizes enumeration and password cracking. Anonymous FTP access exposes a password-protected backup archive which can be cracked to recover web application credentials. These credentials grant access to a PHP application vulnerable to SQL injection which leads to command execution and an initial shell as the postgres user. Finally, privilege escalation can be achieved by abusing misconfigured sudo permissions on vi.",
         image: "",            // e.g. "img/ctf-sample.png"
         links: { repo: "", writeup: "" },
         content: [
